@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Shadow IT Detection Dashboard</title>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Shadow IT Detection Dashboard</h1>
+
+<div class="stats">
+
+<div class="card red">
+<h2>Unauthorized</h2>
+<p id="unauthorizedCount">0</p>
+</div>
+
+<div class="card orange">
+<h2>Restricted</h2>
+<p id="restrictedCount">0</p>
+</div>
+<div class="card green">
+<h2>Authorized</h2>
+<p id="authorizedCount">0</p>
+<p id="unauthorizedCountSmall">Unauthorized: 0</p>
+</div>
+
+
+</div>
+
+<div class="chartBox">
+<canvas id="domainChart"></canvas>
+</div>
+
+<div class="authorized-services">
+<h2>Authorized Service View</h2>
+<p>Track how often authorized SaaS services are accessed</p>
+<div id="authorizedServicesList"></div>
+</div>
+
+<h2>Alert Logs</h2>
+
+<div class="filters">
+    <input type="text" id="filterIP" placeholder="Filter by IP">
+    <input type="text" id="filterDomain" placeholder="Filter by Domain">
+    <select id="filterCategory">
+        <option value="">All Categories</option>
+        <option value="authorized">Authorized</option>
+        <option value="restricted">Restricted</option>
+        <option value="unauthorized">Unauthorized</option>
+        <option value="unknown">Unknown</option>
+    </select>
+    <select id="sortBy">
+        <option value="timestamp">Sort by Time</option>
+        <option value="ip">Sort by IP</option>
+        <option value="domain">Sort by Domain</option>
+        <option value="category">Sort by Category</option>
+    </select>
+    <button id="exportCSV">Export to CSV</button>
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Time</th>
+<th>IP</th>
+<th>Domain</th>
+<th>Status</th>
+<th>Severity</th>
+</tr>
+
+</thead>
+
+<tbody id="alertTable"></tbody>
+
+</table>
+
+</div>
+
+<script src="/static/js/dashboard.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@1.0.0"></script>
+<link href="https://unpkg.com/vis-network/styles/vis-network.min.css" rel="stylesheet" />
+<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+<div id="networkGraph" style="width: 100%; height: 400px; border: 1px solid #ccc;"></div>
+
+
+</body>
+
+</html>

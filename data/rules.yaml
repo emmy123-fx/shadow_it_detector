@@ -1,0 +1,10 @@
+authorized:
+  - google.com
+  - microsoft.com
+
+restricted:
+  - dropbox.com
+
+unauthorized:
+  - chatgpt.com
+  - bard.google.com
